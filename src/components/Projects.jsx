@@ -1,9 +1,9 @@
 import React from "react";
 // Replace with your actual SaaS screenshot in src/assets/
 import SaasAppImage from "../assets/saas.jpg";
-import JobAppTrackImage from "../assets/jobAppTrack.jpg";
-import EcommerceSite from "../assets/ecommerce.jpg";
-import ExpenseTracker from "../assets/expensetracker.jpg";
+// import JobAppTrackImage from "../assets/jobAppTrack.jpg";
+// import EcommerceSite from "../assets/ecommerce.jpg";
+// import ExpenseTracker from "../assets/expensetracker.jpg";
 import WeatherApp from "../assets/weather.jpg";
 
 const Projects = () => {
