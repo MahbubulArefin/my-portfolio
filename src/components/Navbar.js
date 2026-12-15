@@ -1,6 +1,26 @@
-// Navbar.js
+import React, { useEffect, useState } from "react";
 
-import React, { useEffect } from "react";
+const ThemeToggle = () => {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("theme") || "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+      aria-label="Toggle color theme"
+    >
+      {theme === "light" ? "Dark Mode" : "Light Mode"}
+    </button>
+  );
+};
 
 const Navbar = () => {
   useEffect(() => {
@@ -13,7 +33,9 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <h1 className="logo">Mahbubul Arefin</h1>
+        <a href="#hero" className="logo">
+          Mahbubul Arefin
+        </a>
         <ul className="nav-links">
           <li>
             <a href="#hero">Home</a>
@@ -28,6 +50,7 @@ const Navbar = () => {
             <a href="#contact">Contact</a>
           </li>
         </ul>
+        <ThemeToggle />
       </div>
     </nav>
   );

@@ -1,64 +1,66 @@
-// Projects.js
-
 import React from "react";
-import PortfolioImage from "../assets/portfolio.jpg";
+// Replace with your actual SaaS screenshot in src/assets/
+import SaasAppImage from "../assets/saas.jpg";
 import JobAppTrackImage from "../assets/jobAppTrack.jpg";
 import EcommerceSite from "../assets/ecommerce.jpg";
-import BlogApp from "../assets/blog_app.jpg";
-import BookTracker from "../assets/booktracker.jpg";
 import ExpenseTracker from "../assets/expensetracker.jpg";
-import Weather from "../assets/weather.jpg";
+import WeatherApp from "../assets/weather.jpg";
 
 const Projects = () => {
   const projects = [
     {
-      title: "Portfolio Website",
-      description: "A personal portfolio to showcase my work and skills.",
-      link: "#",
-      image: PortfolioImage,
+      title: "CRM SaaS Web Application", // Replace with your SaaS product's name
+      description:
+        "Full-stack SaaS platform built with Next.js, PostgreSQL, and Prisma featuring authentication, relational data workflows, and a responsive dashboard.",
+      link: "https://client-dashboard-tan.vercel.app",
+      image: SaasAppImage,
     },
     {
-      title: "E-commerce App",
-      description: "A React shopping app with payment integration.",
-      link: "https://github.com/MahbubulArefin/ecommerce-site",
-      image: EcommerceSite,
-    },
-    {
-      title: "Weather App",
-      description: "A weather app which can show weather report of any city in the world.",
+      title: "Weather Report App", // Replace with your SaaS product's name
+      description:
+        "React application to get a glance about the weather from any city.",
       link: "https://github.com/MahbubulArefin/weather-app",
-      image: Weather,
+      image: WeatherApp,
     },
-    {
-      title: "Book Tracker",
-      description: "A website to track read and unread books.",
-      link: "https://github.com/MahbubulArefin/book-tracker",
-      image: BookTracker,
-    },
-    {
-      title: "Expense Tracker",
-      description: "A website to keep track of my expenses.",
-      link: "https://github.com/MahbubulArefin/expense-tracker",
-      image: ExpenseTracker,
-    },
-    {
-      title: "Job Application Tracker",
-      description: "A tracking app to keep record of applied jobs.",
-      link: "https://github.com/MahbubulArefin/job-application-tracker",
-      image: JobAppTrackImage,
-    },
+    // {
+    //   title: "E-Commerce App",
+    //   description:
+    //     "React storefront with product browsing, cart state, and checkout flow.",
+    //   link: "https://github.com/MahbubulArefin/ecommerce-site",
+    //   image: EcommerceSite,
+    // },
+    // {
+    //   title: "Job Application Tracker",
+    //   description:
+    //     "Application pipeline tracker to organize roles, statuses, and follow-ups.",
+    //   link: "https://github.com/MahbubulArefin/job-application-tracker",
+    //   image: JobAppTrackImage,
+    // },
+    // {
+    //   title: "Expense Tracker",
+    //   description:
+    //     "Personal finance tracker for logging transactions and monitoring spending.",
+    //   link: "https://github.com/MahbubulArefin/expense-tracker",
+    //   image: ExpenseTracker,
+    // },
   ];
 
   return (
     <section id="projects" className="projects-section">
       <div className="projects-container">
-        <h2>Projects</h2>
+        <h2>Selected Projects</h2>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div key={index} className="project-card">
+          {projects.map((project) => (
+            <article key={project.title} className="project-card">
+              <div className="browser-bar" aria-hidden="true">
+                <span className="browser-dot" />
+                <span className="browser-dot" />
+                <span className="browser-dot" />
+              </div>
+
               <div className="project-image">
-                <img src={project.image} alt={project.title} />
+                <img src={project.image} alt={`${project.title} screenshot`} />
               </div>
 
               <div className="project-info">
@@ -70,10 +72,10 @@ const Projects = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View Project
+                  View Project →
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
